@@ -24,7 +24,7 @@
 
 #title-slide[
   = Category Theory
-  == and Algebra of Types
+  == and the Algebra of Types
   #v(2em)
 
   Kittichet Arayasujin
@@ -66,9 +66,9 @@
 
 == Examples
 
-- Category of sets and (mathematical) functions: $bold("Set")$
+- Category of sets #footnote["small" sets] and (mathematical) functions: $bold("Set")$
 - Category of types and functions: $bold("Hask")$
-- Interestingly, category of categories and the mappings between them, called _functors_, form a category: $bold("Cat")$
+- Interestingly, category of categories #footnote["small" categories] and their mappings #footnote[which are called _functors_] form a category: $bold("Cat")$
 
 #align(center, cat-diagram($
   a catedge("ud", "-|>", id_a, bend: #(130deg)) catedge("r", "-|>", f) catedge("dr", "-|>", g compose f, bend: #(-20deg)) & b catedge("d", "-|>", g) catedge("ud", "-|>", id_b, bend: #(130deg)) \
@@ -257,7 +257,12 @@ Universal constructions will always be unique up to an isomorphism.
 
 #pagebreak()
 
-- To put into perspective, in $Set$, if we have sets $A$ and $B$, $"eval"_(A, B)$ applies to $(f, a) in B^A times A$ by evaluating $f(a)$, and for existing $e$ that "takes in two arguments" from $X times A$, we have $e'$ that can take in $X$ and "hangs," turning the problem into a single argument evaluation. This process is what we call _currying_ in functional programming.
+- To put into perspective: in $Set$, if we have sets $A$ and $B$, $"eval"_(A, B)$ applies to $(f, a) in B^A times A$ by evaluating $f(a)$, and for existing $e$ that "takes in two arguments" from $X times A$, we have $e'$ that can take in $X$ and "hangs," turning the problem into a single argument evaluation. This process is what we call _currying_ in functional programming.
+
+- This currying property can be written as
+  $
+    b^(x times a) isomorphic (b^a)^x
+  $
 
 - Like stated earlier, this object corresponds to morphisms. This means that the "elements" in $b^a$ must be isomorphic to the morphisms $a -> b$. Formally,
   $
@@ -265,3 +270,57 @@ Universal constructions will always be unique up to an isomorphism.
   $
 
 - In $Hask$, function types are the exponentials. We write this as #code("a -> b") in Haskell.
+
+
+= The Algebra of Types
+
+== The algebra of types
+
+The mappings between categorical constructions and types reveal a perfect correspondence with high school algebra:
+
+#align(center, table(
+  columns: (auto, auto, auto),
+  inset: 10pt,
+  align: horizon,
+  table.header([*Construction*], [*Type*], [*Algebraic Analog*]),
+  [Initial Object], [#code("Void")], [$0$],
+  [Terminal Object], [#code("()")], [$1$],
+  [Coproduct], [#code("Either a b")], [$a + b$],
+  [Product], [#code("(a, b)")], [$a times b$],
+  [Exponential], [#code("a -> b")], [$b^a$],
+))
+
+== Algebraic identities
+
+Interestingly, a lot of algebraic identities hold #footnote[for bicartesian closed categories] just like it would in high school algebra. For example:
+
+- $a times (b + c) = a times b + a times c$
+
+- $a^(b + c) = a^b times a^c$
+
+- If we define $2 = 1 + 1$, $3 = 2 + 1$, and so on, we have
+  $
+    a^n = a times a times ... times a.
+  $
+
+- Even some wild properties may hold, as will be shown later.
+
+
+== Cool example
+
+Given a #code("List") defined as
+
+#code-box("slides/05.hs")
+
+we can write this algebraically as
+
+$
+  "List"(A) = 1 + A times "List"(A).
+$
+
+Then, treating this like algebra:
+$
+  (1 - A) "List"(A) &= 1 \
+  "List"(A) &= 1 / (1 - A) \
+  "List"(A) &= 1 + A + A^2 + A^3 + ...
+$
